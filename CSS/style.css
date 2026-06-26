@@ -3225,6 +3225,137 @@ p {
     color: var(--text-light);
 }
 
+/* =============================================
+   PRESKY TRAVEL AGENCY - SERVICES PAGE STYLESHEET
+   ===================================== */
+
+/* =============================================================================
+   7.1 – Page Banner Styles
+   ============================================================================= */
+.services-banner {
+    background-image: url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1920&h=600&fit=crop');
+}
+
+/* =============================================================================
+   7.2 – Services Grid Styles
+   ============================================================================= */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+/* =============================================================================
+   7.3 – Service Card Styles
+   ============================================================================= */
+
+/* 7.3.1 – Service card container */
+.service-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid var(--gold);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* 7.3.2 – Service icon wrapper */
+.service-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background-color: rgba(11, 31, 58, 0.05);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.service-icon-wrapper span {
+    font-size: 2rem;
+}
+
+/* 7.3.3 – Service card title */
+.service-card h3 {
+    font-size: 1.4rem;
+    color: var(--deep-navy);
+    margin-bottom: 1rem;
+}
+
+/* 7.3.4 – Service card description */
+.service-card > p {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* 7.3.5 – Service features list */
+.service-features {
+    list-style: none;
+    padding: 0;
+}
+
+.service-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.service-features li svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* =============================================================================
+   7.4 – Why Choose Us Section Styles
+   ============================================================================= */
+
+/* 7.4.1 – Why choose grid */
+.why-choose-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+/* 7.4.2 – Why choose item */
+.why-choose-item {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* 7.4.3 – Number styling */
+.why-choose-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: rgba(212, 175, 55, 0.3);
+    font-family: 'Georgia', serif;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.why-choose-item h3 {
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.why-choose-item p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
 
 
 /* =============================
@@ -3313,6 +3444,14 @@ p {
 
     .sidebar-newsletter {
         grid-column: 1 / -1;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-choose-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -3506,6 +3645,19 @@ p {
     .pagination-btn {
         width: 100%;
         justify-content: center;
+    }
+
+    .service-card {
+        padding: 1.75rem;
+    }
+
+    .why-choose-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .why-choose-item {
+        padding: 1rem;
     }
 }
 

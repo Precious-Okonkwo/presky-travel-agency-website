@@ -362,8 +362,8 @@
     </main>
 
     <!-- ====================================
-         1.9 – Footer Section
-         ===========================================-->
+    1.9 – Footer Section
+    ===========================================-->
     <footer class="footer" role="contentinfo">
 
         <div class="container">
@@ -483,5 +483,27 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        // FAQ Accordion functionality
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', function() {
+                const item = this.parentElement;
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                // Toggle current item
+                item.classList.toggle('active');
+                this.setAttribute('aria-expanded', !isExpanded);
+            });
+        });
+    </script>
 </body>
 </html>

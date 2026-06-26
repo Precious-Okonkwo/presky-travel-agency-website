@@ -88,5 +88,344 @@
             </button>
         </div>
     </header>
+
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search" aria-hidden="true">
+
+        <form class="search-overlay-form" role="search">
+
+            <input type="search" class="search-overlay-input" placeholder="Search destinations, flights, tours..." aria-label="Search">
+
+            <button type="button" class="search-overlay-close" aria-label="Close search" onclick="toggleSearch()">&times;</button>
+        </form>
+    </div>
+
+    <main>
+        <!-- 7.1 – Page Banner -->
+        <section class="page-banner services-banner" aria-label="Page Banner">
+            <div class="page-banner-overlay"></div>
+            <div class="page-banner-content">
+                <h1>Our <span class="text-gold">Services</span></h1>
+
+                <nav aria-label="Breadcrumb">
+                    <ol class="breadcrumb">
+                        <li><a href="./index.html">Home</a></li>
+
+                        <li aria-current="page">Services</li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <!-- 7.2 – Services Section -->
+        <section class="services-section section-padding" aria-label="Our Services">
+
+            <div class="container">
+
+                <div class="section-header">
+                    <h2>Premium <span class="text-gold">Travel Services</span></h2>
+
+                    <div class="gold-line" aria-hidden="true"></div>
+
+                    <p>Comprehensive luxury travel solutions tailored to your every need.</p>
+                </div>
+
+                <div class="services-grid">
+
+                    <!-- 7.2.1 – Flight Booking Service -->
+                    <article class="service-card">
+
+                        <div class="service-icon-wrapper" aria-hidden="true">
+
+                           <span class="text-gold">
+                            <i class="fa-solid fa-plane"></i>
+                           </span>
+                        </div>
+
+                        <h3>Flight Booking</h3>
+
+                        <p>Access to premium cabin classes, exclusive airline partnerships, and competitive rates on international and domestic flights. Our experts handle every detail from seat selection to meal preferences.</p>
+
+                        <ul class="service-features">
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> First & Business Class Access</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 24/7 Flight Support</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Flexible Cancellation</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Loyalty Program Benefits</li>
+                        </ul>
+
+                        <a href="./flights.html" class="btn btn-navy" style="margin-top: 1.5rem; display: inline-block;">Book a Flight</a>
+                    </article>
+
+                    <!-- 7.2.2 – Hotel Reservations Service -->
+                    <article class="service-card">
+
+                        <div class="service-icon-wrapper" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                        </div>
+
+                        <h3>Hotel Reservations</h3>
+
+                        <p>Handpicked luxury accommodations from boutique hotels to five-star resorts. Enjoy exclusive perks like room upgrades, late checkout, and complimentary amenities at partner properties worldwide.</p>
+
+                        <ul class="service-features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 5-Star Properties Only</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Exclusive Room Upgrades</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Complimentary Breakfast</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Spa & Dining Credits</li>
+                        </ul>
+
+                        <a href="./destination.html" style="margin-top: 1.5rem; display: inline-block;" class="btn btn-navy">Find Hotels</a>
+                    </article>
+
+                    <!-- 7.2.3 – Tour Packages Service -->
+                    <article class="service-card">
+
+                        <div class="service-icon-wrapper" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                            </svg>
+                        </div>
+
+                        <h3>Tour Packages</h3>
+
+                        <p>Curated itineraries designed by travel experts who have personally visited every destination. From cultural immersions to adventure expeditions, every tour is crafted for maximum enrichment.</p>
+
+                        <ul class="service-features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Private Guided Tours</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Custom Itineraries</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> VIP Access & Skip Lines</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Local Expert Guides</li>
+                        </ul>
+
+                        <a href="./destination.html" style="margin-top: 1.5rem; display: inline-block;" class="btn btn-navy">View Packages</a>
+                    </article>
+
+                    <!-- 7.2.4 – Visa Assistance Service -->
+                    <article class="service-card">
+
+                        <div class="service-icon-wrapper" aria-hidden="true">
+
+                            <span class="text-gold">
+                                <i class="fa-brands fa-cc-visa"></i>
+                            </span>
+                        </div>
+
+                        <h3>Visa Assistance</h3>
+
+                        <p>Navigate the complexities of international travel documentation with our expert visa consultants. We handle applications, requirements, and processing for destinations worldwide.</p>
+
+                        <ul class="service-features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Document Preparation</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Application Submission</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Express Processing</li>
+
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 150+ Countries Covered</li>
+                        </ul>
+
+                        <a href="./contact.html" style="margin-top: 1.5rem; display: inline-block;" class="btn btn-navy">Get Assistance</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7.3 – Why Choose Us Section -->
+        <section class="why-choose-section section-padding bg-navy" aria-label="Why Choose Presky">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <h2> 
+                        <span class="text-white"> Why Choose </span> 
+
+                        <span class="text-gold">Presky</span>
+                    </h2>
+
+                    <div class="gold-line" aria-hidden="true"></div>
+                </div>
+
+                <div class="why-choose-grid">
+
+                    <div class="why-choose-item">
+
+                        <div class="why-choose-number">01</div>
+
+                        <h3>Personalized Service</h3>
+
+                        <p>Every journey is uniquely crafted to match your preferences, interests, and travel style. No two Presky experiences are ever the same.</p>
+                    </div>
+
+                    <div class="why-choose-item">
+
+                        <div class="why-choose-number">02</div>
+
+                        <h3>24/7 Global Support</h3>
+
+                        <p>Our concierge team is available around the clock, anywhere in the world, to assist with any request or unexpected situation.</p>
+                    </div>
+
+                    <div class="why-choose-item">
+
+                        <div class="why-choose-number">03</div>
+
+                        <h3>Exclusive Access</h3>
+
+                        <p>Gain entry to private events, hidden gems, and experiences unavailable to the general public through our global network.</p>
+                    </div>
+
+                    <div class="why-choose-item">
+
+                        <div class="why-choose-number">04</div>
+
+                        <h3>Best Price Guarantee</h3>
+
+                        <p>We leverage our industry relationships to secure the most competitive rates without compromising on luxury or quality.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+        <!-- ====================================
+        1.9 – Footer Section
+        ===========================================-->
+    <footer class="footer" role="contentinfo">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <!-- 1.9.1 – Company Info Column -->
+                <div class="footer-col">
+
+                    <div class="footer-logo">
+
+                        <span class="logo-icon">
+                            <i class="fa-solid fa-plane"></i>
+                        </span>
+
+                        <span class="footer-logo-text">Pres<span>ky</span></span>
+                    </div>
+
+                    <div class="footer-about">
+                        <p>Presky is a premier luxury travel agency dedicated to crafting unforgettable journeys for discerning travelers worldwide. Experience the world in unparalleled style and comfort.</p>
+                    </div>
+
+                    <!-- 1.9.4 – Social media icons -->
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+
+                        <a href="#" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+
+                        <a href="#" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 1.9.2 – Quick Links Column -->
+                <div class="footer-col">
+
+                    <h4 class="footer-title">Quick Links</h4>
+
+                    <ul class="footer-links">
+                        <li><a href="./index.html">Home</a></li>
+
+                        <li><a href="./about.html">About Us</a></li>
+
+                        <li><a href="./destination.html">Destinations</a></li>
+
+                        <li><a href="./services.html">Services</a></li>
+
+                        <li><a href="./blog.html">Blog</a></li>
+
+                        <li><a href="./contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Column -->
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+
+                        <li><a href="./flights.html">Flight Booking</a></li>
+
+                        <li><a href="./services.html">Hotel Reservations</a></li>
+
+                        <li><a href="./services.html">Tour Packages</a></li>
+
+                        <li><a href="./services.html">Visa Assistance</a></li>
+
+                        <li><a href="./services.html">Travel Insurance</a></li>
+
+                        <li><a href="./services.html">Concierge Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- 1.9.3 – Contact Information Column -->
+                <div class="footer-col">
+
+                    <h4 class="footer-title">Contact Us</h4>
+
+                    <ul class="footer-contact">
+
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>34 Luxury Avenue, Gwarimpa<br>Abuja, Nigeria</span>
+                        </li>
+
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <span>+234 805 567 4810</span>
+                        </li>
+
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+
+                            <span>presky@yahoo.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 1.9.5 – Footer Bottom Bar -->
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 Presky Travel Agency. All rights reserved.</p>
+
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

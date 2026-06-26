@@ -1,0 +1,111 @@
+Prompt 1
+Hello KIMI, I am a new software developer and I want you to help me build a premium multi-page travel agency website called Presky using only HTML and CSS. Do not use JavaScript frameworks, inline CSS, Bootstrap, or Tailwind CSS.
+I want the IDE be Visual Studio Code
+
+Prompt 2
+Organize the project using separate folders
+All pages must be fully responsive.
+Use semantic HTML elements.
+Follow accessibility best practices.
+
+Prompt 3
+Create this luxury travel agency design using:
+* Deep Navy: #0B1F3A
+* Gold: #D4AF37
+* White: #FFFFFF
+
+Prompt 4
+A transparent navigation bar with  A menu bar, logo, and a search icon all on the same level 
+
+Prompt 5
+Create a Presky logo for me and place it at the top left hand side of the landing page
+
+Prompt 6
+Let the search icon sit on the top right hand side of the navigation bar.
+
+Prompt 7
+Let the menu be sticky and let it have the following items:
+-HOME
+- FLIGHTS 
+- DESTINATIONS
+- TOUR 
+- ABOUT US
+- CONTACT US
+- BLOGS
+- FAQS
+
+Prompt 8
+Website Pages
+* ⁠Home page
+* ⁠Hero Section 
+* Navigation bar
+* Flight booking section
+* Popular destinations
+* Featured packages
+* Testimonials
+* Statistics section
+* Newsletter section
+
+Prompt 9
+Let there be a hero section with a Call-To-Action button 
+
+Prompt 10
+A large hero section with a luxury travel background featuring airplanes, world destinations, and travelers.     Headline: “Explore the World in Luxury”
+Subheadline: “Premium flights, unforgettable destinations, and seamless travel experiences.”
+
+Prompt 11
+About Page
+* Company story
+* Mission and vision
+* Team section
+
+Prompt 12
+Destinations Page
+* Destination cards
+* Travel packages
+
+Prompt 13
+Services Page
+* Flight booking
+* Hotel reservations
+* Tour packages
+* Visa assistance
+
+Prompt 14
+Contact Page
+* Contact form
+* Office information
+* Google Maps placeholder
+
+FAQ page
+
+Blog page
+
+Prompt 15
+Include a professional footer on every page containing:
+* Company logo
+* Copyright information
+* Social media icons
+* Privacy Policy
+* Terms of Service
+* Cookie Policy
+* Quick links
+* Contact information
+
+Prompt 16
+insert comments in your code so that my team members will be able to interpret and understand your code a lot faster.
+Organize the code using a Dewey Decimal Classification-style documentation system.
+Example:
+* 1.0– Landing page 
+* 1.1 – Navigation section 
+* ⁠1.1.1 - Logo at the to left hand side
+* ⁠1.1.2 - Menu Bar of the navigation Section
+* ⁠1.1.2.1 - Flights 
+* ⁠1.1.2.2 - Destinations 
+* ⁠1.1.2.3 - Tour 
+* ⁠1.1.2.4 - About us
+* ⁠1.1.2.5 - Contact us
+* ⁠1.1.2.6 - Blogs 
+* ⁠1.1.2.7 - FAQS
+* ⁠1.1.3 - Search Icon on the top right hand side beside the menu bar
+* ⁠1.2 Hero section
