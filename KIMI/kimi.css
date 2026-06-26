@@ -1,0 +1,4008 @@
+/* =============================================================================
+   PRESKY TRAVEL AGENCY - GLOBAL STYLESHEET
+   =============================================================================
+   Dewey Decimal Classification Documentation System
+
+   0.0  – Global Styles & Variables
+   0.1  – CSS Reset & Base Styles
+   0.2  – Typography & Fonts
+   0.3  – Color Variables (Brand Palette)
+   0.4  – Utility Classes
+   0.5  – Navigation Styles
+   0.6  – Footer Styles
+   0.7  – Component Styles (Buttons, Cards, Forms)
+   0.8  – Responsive Breakpoints
+   0.9  – Animation & Transitions
+   ============================================================================= */
+
+/* =============================================================================
+   0.1 – CSS Reset & Base Styles
+   ============================================================================= */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+    background-color: #FFFFFF;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* =============================================================================
+   0.2 – Typography & Fonts
+   ============================================================================= */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0B1F3A;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h4 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+
+p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* =============================================================================
+   0.3 – Color Variables (Brand Palette)
+   ============================================================================= */
+:root {
+    /* Primary Brand Colors */
+    --deep-navy: #0B1F3A;
+    --gold: #D4AF37;
+    --white: #FFFFFF;
+
+    /* Secondary Colors */
+    --navy-light: #1a3a5c;
+    --navy-dark: #061428;
+    --gold-light: #e8c96a;
+    --gold-dark: #b8960c;
+    --gray-light: #f5f5f5;
+    --gray-medium: #e0e0e0;
+    --gray-dark: #666666;
+    --text-dark: #333333;
+    --text-light: #777777;
+
+    /* Functional Colors */
+    --overlay-dark: rgba(11, 31, 58, 0.85);
+    --overlay-light: rgba(255, 255, 255, 0.1);
+    --shadow: rgba(0, 0, 0, 0.15);
+}
+
+/* =============================================================================
+   0.4 – Utility Classes
+   ============================================================================= */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.section-padding {
+    padding: 5rem 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-gold {
+    color: var(--gold);
+}
+
+.text-navy {
+    color: var(--deep-navy);
+}
+
+.text-white {
+    color: var(--white);
+}
+
+.bg-navy {
+    background-color: var(--deep-navy);
+}
+
+.bg-gold {
+    background-color: var(--gold);
+}
+
+.bg-light {
+    background-color: var(--gray-light);
+}
+
+/* =============================================================================
+   0.5 – Navigation Styles
+   ============================================================================= */
+
+/* 0.5.1 – Navigation Container */
+.navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: transparent;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* 0.5.2 – Navigation Scrolled State */
+.navigation.scrolled {
+    background-color: var(--deep-navy);
+    box-shadow: 0 2px 20px var(--shadow);
+}
+
+/* 0.5.3 – Navigation Inner Layout */
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* 0.5.4 – Logo Section */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nav-logo svg {
+    width: 45px;
+    height: 45px;
+}
+
+.nav-logo-text {
+    font-family: 'Georgia', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 2px;
+}
+
+.nav-logo-text span {
+    color: var(--gold);
+}
+
+/* 0.5.5 – Menu Bar (Desktop) */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 100%;
+}
+
+.nav-menu a:hover {
+    color: var(--gold);
+}
+
+.nav-menu a.active {
+    color: var(--gold);
+}
+
+/* 0.5.6 – Search Icon */
+.nav-search {
+    display: flex;
+    align-items: center;
+}
+
+.nav-search-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: var(--white);
+    transition: color 0.3s ease;
+}
+
+.nav-search-btn:hover {
+    color: var(--gold);
+}
+
+.nav-search-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* 0.5.7 – Mobile Menu Toggle */
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: var(--white);
+}
+
+.mobile-toggle svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* 0.5.8 – Search Overlay */
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--overlay-dark);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.search-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.search-overlay-form {
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+}
+
+.search-overlay-input {
+    width: 100%;
+    padding: 1.25rem 3rem 1.25rem 1.5rem;
+    font-size: 1.25rem;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    outline: none;
+}
+
+.search-overlay-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.search-overlay-close {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--white);
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+/* =============================================================================
+   2.1 – Hero Section Styles
+   ============================================================================= */
+
+/* 2.1.1 – Hero container with background image */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&h=1080&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+/* 2.1.2 – Hero overlay for text readability */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(11, 31, 58, 0.9) 0%,
+        rgba(11, 31, 58, 0.7) 50%,
+        rgba(11, 31, 58, 0.85) 100%
+    );
+    z-index: 1;
+}
+
+/* 2.1.3 – Hero content positioning */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    padding: 0 1.5rem;
+    animation: fadeIn 1s ease forwards;
+}
+
+/* 2.1.4 – Hero title styling */
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-title span {
+    color: var(--gold);
+}
+
+/* 2.1.5 – Hero subtitle styling */
+.hero-subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 2.1.6 – Hero CTA buttons */
+.hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* 2.1.7 – Scroll indicator */
+.hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+}
+
+.hero-scroll svg {
+    width: 24px;
+    height: 24px;
+    margin-top: 0.5rem;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+/* =============================================================================
+   2.2 – Flight Booking Section Styles
+   ============================================================================= */
+
+/* 2.2.1 – Booking section container */
+.booking-section {
+    position: relative;
+    margin-top: -80px;
+    z-index: 10;
+    padding: 0 1.5rem;
+}
+
+/* 2.2.2 – Booking card styling */
+.booking-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* 2.2.3 – Booking title */
+.booking-title {
+    font-size: 1.5rem;
+    color: var(--deep-navy);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* 2.2.4 – Trip type tabs */
+.booking-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+
+.booking-tab {
+    cursor: pointer;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    background-color: var(--gray-light);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.booking-tab input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.booking-tab.active,
+.booking-tab:hover {
+    background-color: var(--deep-navy);
+    color: var(--white);
+}
+
+.booking-tab.active {
+    border-color: var(--gold);
+}
+
+/* 2.2.5 – Booking fields grid */
+.booking-fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.booking-field .form-label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 0.35rem;
+}
+
+.booking-field .form-input,
+.booking-field .form-select {
+    padding: 0.75rem;
+    font-size: 0.95rem;
+}
+
+/* 2.2.6 – Booking submit button */
+.booking-submit {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+}
+
+/* =============================================================================
+   2.3 – Popular Destinations Section Styles
+   ============================================================================= */
+
+/* 2.3.1 – Destinations grid */
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+/* 2.3.2 – Destination card */
+.destination-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* 2.3.3 – Destination image wrapper */
+.destination-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 220px;
+}
+
+.destination-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.destination-card:hover .destination-image {
+    transform: scale(1.1);
+}
+
+/* 2.3.4 – Destination price overlay */
+.destination-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: linear-gradient(transparent, rgba(11, 31, 58, 0.9));
+}
+
+.destination-price {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* 2.3.5 – Destination content */
+.destination-content {
+    padding: 1.5rem;
+}
+
+.destination-title {
+    font-size: 1.25rem;
+    color: var(--deep-navy);
+    margin-bottom: 0.5rem;
+}
+
+.destination-desc {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.destination-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: gap 0.3s ease;
+}
+
+.destination-link:hover {
+    gap: 0.75rem;
+}
+
+.destination-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =============================================================================
+   2.4 – Featured Packages Section Styles
+   ============================================================================= */
+
+/* 2.4.1 – Packages grid */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* 2.4.2 – Package card */
+.package-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.package-card:hover {
+    transform: translateY(-8px);
+}
+
+/* 2.4.3 – Package badge */
+.package-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background-color: var(--gold);
+    color: var(--deep-navy);
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 2;
+}
+
+.package-badge-new {
+    background-color: var(--white);
+    color: var(--deep-navy);
+}
+
+/* 2.4.4 – Package image */
+.package-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+/* 2.4.5 – Package body */
+.package-body {
+    padding: 1.5rem;
+}
+
+.package-title {
+    font-size: 1.3rem;
+    color: var(--deep-navy);
+    margin-bottom: 0.75rem;
+}
+
+/* 2.4.6 – Package meta info */
+.package-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.package-meta svg {
+    width: 16px;
+    height: 16px;
+}
+
+.package-desc {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+/* 2.4.7 – Package footer */
+.package-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-medium);
+}
+
+.package-price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+/* =============================================================================
+   2.5 – Testimonials Section Styles
+   ============================================================================= */
+
+/* 2.5.1 – Testimonials grid */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* 2.5.2 – Testimonial card */
+.testimonial-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s ease;
+    border-top: 4px solid var(--gold);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+/* 2.5.3 – Star rating */
+.testimonial-stars {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.testimonial-stars svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* 2.5.4 – Testimonial text */
+.testimonial-text {
+    font-size: 1rem;
+    color: var(--text-dark);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+/* 2.5.5 – Testimonial author */
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.testimonial-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+}
+
+.testimonial-info h4 {
+    font-size: 1rem;
+    color: var(--deep-navy);
+    margin-bottom: 0.25rem;
+}
+
+.testimonial-info span {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+/* =============================================================================
+   2.6 – Statistics Section Styles
+   ============================================================================= */
+
+/* 2.6.1 – Statistics section container */
+.stats-section {
+    position: relative;
+    padding: 5rem 0;
+    background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&h=800&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* 2.6.2 – Statistics overlay */
+.stats-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(11, 31, 58, 0.9);
+}
+
+/* 2.6.3 – Statistics grid */
+.stats-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+}
+
+/* 2.6.4 – Statistic item */
+.stat-item {
+    padding: 1rem;
+}
+
+.stat-icon {
+    margin-bottom: 1rem;
+}
+
+.stat-icon svg {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto;
+}
+
+.stat-number {
+    display: block;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-family: 'Georgia', serif;
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* =============================================================================
+   2.7 – Newsletter Section Styles
+   ============================================================================= */
+
+/* 2.7.1 – Newsletter section container */
+.newsletter-section {
+    padding: 4rem 0;
+    background-color: var(--gray-light);
+}
+
+/* 2.7.2 – Newsletter content layout */
+.newsletter-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+/* 2.7.3 – Newsletter text */
+.newsletter-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.newsletter-text h2 {
+    margin-bottom: 0.75rem;
+}
+
+.newsletter-text p {
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+/* 2.7.4 – Newsletter form */
+.newsletter-form {
+    display: flex;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+.newsletter-input {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    border: 2px solid var(--gray-medium);
+    border-radius: 4px;
+    background-color: var(--white);
+    color: var(--text-dark);
+    transition: border-color 0.3s ease;
+}
+
+.newsletter-input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.newsletter-btn {
+    white-space: nowrap;
+    padding: 1rem 2rem;
+}
+
+/* Visually hidden class for accessibility */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =============================================================================
+   2.8 – Responsive Styles for Home Page
+   ============================================================================= */
+
+/* 2.8.1 – Tablet responsive */
+@media (max-width: 992px) {
+    .destinations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .booking-fields {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 2.8.2 – Mobile responsive */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 80vh;
+    }
+
+    .hero-cta {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-cta .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .booking-section {
+        margin-top: -40px;
+    }
+
+    .booking-card {
+        padding: 1.5rem;
+    }
+
+    .booking-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .destinations-grid,
+    .packages-grid,
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .newsletter-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .newsletter-form {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* 2.8.3 – Small mobile responsive */
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-btn {
+        width: 100%;
+    }
+}
+
+/* =============================================================================
+   0.6 – Footer Styles
+   ============================================================================= */
+
+/* 0.6.1 – Footer Container */
+.footer {
+    background-color: var(--deep-navy);
+    color: var(--white);
+    padding-top: 4rem;
+}
+
+/* 0.6.2 – Footer Grid Layout */
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 0.6.3 – Footer Logo Section */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-logo svg {
+    width: 40px;
+    height: 40px;
+}
+
+.footer-logo-text {
+    font-family: 'Georgia', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.footer-logo-text span {
+    color: var(--gold);
+}
+
+.footer-about p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* 0.6.4 – Footer Links Section */
+.footer-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-links li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+    padding-left: 0.5rem;
+}
+
+/* 0.6.5 – Footer Contact Section */
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+}
+
+.footer-contact svg {
+    width: 20px;
+    height: 20px;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* 0.6.6 – Footer Social Icons */
+.footer-social {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: var(--deep-navy);
+}
+
+.footer-social svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* 0.6.7 – Footer Bottom Bar */
+.footer-bottom {
+    padding: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-copyright {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-legal a {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.footer-legal a:hover {
+    color: var(--gold);
+}
+
+/* =============================================================================
+   0.7 – Component Styles (Buttons, Cards, Forms)
+   ============================================================================= */
+
+/* 0.7.1 – Primary Button (Gold) */
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--gold);
+    color: var(--deep-navy);
+    border-color: var(--gold);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--gold);
+}
+
+/* 0.7.2 – Secondary Button (Outline) */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.btn-secondary:hover {
+    background-color: var(--white);
+    color: var(--deep-navy);
+}
+
+/* 0.7.3 – Navy Button */
+.btn-navy {
+    background-color: var(--deep-navy);
+    color: var(--white);
+    border-color: var(--deep-navy);
+}
+
+.btn-navy:hover {
+    background-color: transparent;
+    color: var(--deep-navy);
+}
+
+/* 0.7.4 – Card Component */
+.card {
+    background-color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--deep-navy);
+}
+
+.card-text {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.card-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+/* 0.7.5 – Form Components */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    border: 1px solid var(--gray-medium);
+    border-radius: 4px;
+    background-color: var(--white);
+    color: var(--text-dark);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-family: inherit;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* 0.7.6 – Section Header */
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    color: var(--deep-navy);
+    margin-bottom: 1rem;
+}
+
+.section-header p {
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+.section-header .gold-line {
+    width: 60px;
+    height: 3px;
+    background-color: var(--gold);
+    margin: 1rem auto;
+}
+
+/* =============================================================================
+   0.8 – Responsive Breakpoints
+   ============================================================================= */
+
+/* 0.8.1 – Tablet (max-width: 992px) */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-menu {
+        gap: 1.5rem;
+    }
+}
+
+/* 0.8.2 – Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Mobile Navigation */
+    .mobile-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background-color: var(--deep-navy);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 3rem;
+        gap: 0;
+        transition: left 0.4s ease;
+        overflow-y: auto;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-menu a {
+        padding: 1rem 0;
+        font-size: 1.1rem;
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-menu a::after {
+        display: none;
+    }
+
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-legal {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* General */
+    .section-padding {
+        padding: 3rem 0;
+    }
+}
+
+/* 0.8.3 – Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .nav-container {
+        padding: 0 1rem;
+    }
+
+    .btn {
+        padding: 0.875rem 1.75rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* =============================================================================
+   0.9 – Animation & Transitions
+   ============================================================================= */
+
+/* 0.9.1 – Fade In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+/* 0.9.2 – Gold Shimmer Effect */
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* 0.9.3 – Smooth Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--gray-light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-dark);
+}
+
+/* 0.9.4 – Selection Color */
+::selection {
+    background-color: var(--gold);
+    color: var(--deep-navy);
+}
+
+/* 0.9.5 – Focus Visible for Accessibility */
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* Skip to main content link for accessibility */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--gold);
+    color: var(--deep-navy);
+    padding: 0.5rem 1rem;
+    z-index: 9999;
+    font-weight: 600;
+    transition: top 0.3s;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* =============================================================================
+   PRESKY TRAVEL AGENCY - ABOUT PAGE STYLESHEET
+   =============================================================================
+   Dewey Decimal Classification Documentation System
+
+   4.1  – Page Banner Styles
+   4.2  – Company Story Section Styles
+   4.3  – Mission and Vision Section Styles
+   4.4  – Team Section Styles
+   ============================================================================= */
+
+/* =============================================================================
+   4.1 – Page Banner Styles
+   ============================================================================= */
+
+/* 4.1.1 – Page banner container */
+.page-banner {
+    position: relative;
+    width: 100%;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&h=600&fit=crop');
+    background-size: cover;
+    background-position: center;
+    margin-top: 80px;
+}
+
+/* 4.1.2 – Page banner overlay */
+.page-banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(11, 31, 58, 0.92) 0%,
+        rgba(11, 31, 58, 0.8) 100%
+    );
+}
+
+/* 4.1.3 – Page banner content */
+.page-banner-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 1.5rem;
+}
+
+.page-banner-content h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+
+/* 4.1.4 – Breadcrumb navigation */
+.breadcrumb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    list-style: none;
+    font-size: 0.95rem;
+}
+
+.breadcrumb li {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.breadcrumb li a {
+    color: var(--gold);
+    transition: opacity 0.3s ease;
+}
+
+.breadcrumb li a:hover {
+    opacity: 0.8;
+}
+
+.breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* =============================================================================
+   4.2 – Company Story Section Styles
+   ============================================================================= */
+
+/* 4.2.1 – Story grid layout */
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* 4.2.2 – Story image wrapper */
+.story-image-wrapper {
+    position: relative;
+}
+
+.story-image {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px var(--shadow);
+}
+
+/* 4.2.3 – Decorative accent element */
+.story-image-accent {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 150px;
+    height: 150px;
+    border: 4px solid var(--gold);
+    border-radius: 12px;
+    z-index: -1;
+}
+
+/* 4.2.4 – Story content */
+.story-content p {
+    color: var(--text-dark);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+    font-size: 1.05rem;
+}
+
+/* 4.2.5 – Milestones timeline */
+.milestones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gray-medium);
+}
+
+.milestone {
+    text-align: center;
+}
+
+.milestone-year {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--gold);
+    font-family: 'Georgia', serif;
+    margin-bottom: 0.25rem;
+}
+
+.milestone-text {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+/* =============================================================================
+   4.3 – Mission and Vision Section Styles
+   ============================================================================= */
+
+/* 4.3.1 – Mission grid */
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+/* 4.3.2 – Mission card */
+.mission-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.mission-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.mission-icon {
+    margin-bottom: 1.5rem;
+}
+
+.mission-icon svg {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
+}
+
+.mission-card h3 {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.mission-card p {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* 4.3.3 – Core values grid */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.value-item {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.value-icon {
+    margin-bottom: 1rem;
+}
+
+.value-icon svg {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto;
+}
+
+.value-item h4 {
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.value-item p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* =============================================================================
+   4.4 – Team Section Styles
+   ============================================================================= */
+
+/* 4.4.1 – Team grid */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+/* 4.4.2 – Team card */
+.team-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* 4.4.3 – Team image wrapper */
+.team-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 280px;
+}
+
+.team-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.team-card:hover .team-image {
+    transform: scale(1.05);
+}
+
+/* 4.4.4 – Team social overlay */
+.team-social {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: linear-gradient(transparent, rgba(11, 31, 58, 0.9));
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.team-card:hover .team-social {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.team-social a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--deep-navy);
+    transition: background-color 0.3s ease;
+}
+
+.team-social a:hover {
+    background-color: var(--white);
+}
+
+.team-social svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* 4.4.5 – Team info */
+.team-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.team-info h3 {
+    font-size: 1.15rem;
+    color: var(--deep-navy);
+    margin-bottom: 0.35rem;
+}
+
+.team-role {
+    display: block;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+}
+
+.team-info p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* =============================================================================
+   4.5 – Responsive Styles for About Page
+   ============================================================================= */
+
+/* 4.5.1 – Tablet responsive */
+@media (max-width: 992px) {
+    .story-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .story-image {
+        height: 400px;
+    }
+
+    .story-image-accent {
+        display: none;
+    }
+
+    .milestones {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 4.5.2 – Mobile responsive */
+@media (max-width: 768px) {
+    .page-banner {
+        min-height: 250px;
+    }
+
+    .story-image {
+        height: 300px;
+    }
+
+    .milestones {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+        margin: 0 auto;
+    }
+
+    .mission-card {
+        padding: 1.75rem;
+    }
+}
+
+/* 4.5.3 – Small mobile responsive */
+@media (max-width: 480px) {
+    .milestones {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =============================================================================
+   PRESKY TRAVEL AGENCY - DESTINATIONS PAGE STYLESHEET
+   =============================================================================
+   Dewey Decimal Classification Documentation System
+
+   5.1  – Page Banner Styles
+   5.2  – Destinations Filter & Grid Styles
+   5.3  – Destination Card Styles
+   5.4  – Packages CTA Section Styles
+   ============================================================================= */
+
+/* =============================================================================
+   5.1 – Page Banner Styles
+   ============================================================================= */
+.destinations-banner {
+    background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&h=600&fit=crop');
+}
+
+/* =============================================================================
+   5.2 – Destinations Filter & Grid Styles
+   ============================================================================= */
+
+/* 5.2.1 – Filter buttons container */
+.destinations-filter {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+/* 5.2.2 – Individual filter button */
+.filter-btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid var(--deep-navy);
+    background-color: transparent;
+    color: var(--deep-navy);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--deep-navy);
+    color: var(--white);
+}
+
+.filter-btn.active {
+    border-color: var(--gold);
+}
+
+/* 5.2.3 – Destinations grid */
+.destinations-page-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* =============================================================================
+   5.3 – Destination Card Styles
+   ============================================================================= */
+
+/* 5.3.1 – Destination card */
+.destination-page-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.destination-page-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* 5.3.2 – Image wrapper */
+.destination-page-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 240px;
+}
+
+.destination-page-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.destination-page-card:hover .destination-page-image {
+    transform: scale(1.1);
+}
+
+/* 5.3.3 – Region badge */
+.destination-region {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background-color: var(--gold);
+    color: var(--deep-navy);
+    padding: 0.35rem 0.9rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 5.3.4 – Card content */
+.destination-page-content {
+    padding: 1.5rem;
+}
+
+.destination-page-content h3 {
+    font-size: 1.25rem;
+    color: var(--deep-navy);
+    margin-bottom: 0.75rem;
+}
+
+.destination-page-content p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* 5.3.5 – Meta information */
+.destination-page-meta {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--gray-medium);
+}
+
+.destination-page-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.destination-page-meta svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* 5.3.6 – Card footer */
+.destination-page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.destination-page-price {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+/* =============================================================================
+   5.4 – Packages CTA Section Styles
+   ============================================================================= */
+
+/* 5.4.1 – CTA section container */
+.packages-cta-section {
+    position: relative;
+    padding: 6rem 0;
+    background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920&h=600&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    text-align: center;
+}
+
+/* 5.4.2 – CTA overlay */
+.packages-cta-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(11, 31, 58, 0.88);
+}
+
+/* 5.4.3 – CTA content */
+.packages-cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.packages-cta-content h2 {
+    color: var(--white);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin-bottom: 1rem;
+}
+
+.packages-cta-content p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+}
+
+/* =============================================================================
+   5.5 – Responsive Styles
+   ============================================================================= */
+
+@media (max-width: 992px) {
+    .destinations-page-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .destinations-page-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .destinations-filter {
+        gap: 0.5rem;
+    }
+
+    .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .packages-cta-section {
+        padding: 4rem 0;
+    }
+}
+
+/* =============================================================================
+   PRESKY TRAVEL AGENCY - FLIGHTS PAGE STYLESHEET
+   =============================================================================
+   Dewey Decimal Classification Documentation System
+
+   11.1  – Page Banner Styles
+   11.2  – Flight Search Form Styles
+   11.3  – Flight Results Styles
+   11.4  – Airline Partners Styles
+   ============================================================================= */
+
+/* =============================================================================
+   11.1 – Page Banner Styles
+   ============================================================================= */
+.flights-banner {
+    background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&h=600&fit=crop');
+}
+
+/* =============================================================================
+   11.2 – Flight Search Form Styles
+   ============================================================================= */
+
+/* 11.2.1 – Flight search section */
+.flights-search-section {
+    position: relative;
+    margin-top: -80px;
+    z-index: 10;
+    padding: 0 1.5rem;
+}
+
+/* 11.2.2 – Flight search card */
+.flights-search-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    padding: 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* 11.2.3 – Flight search title */
+.flights-search-title {
+    font-size: 1.5rem;
+    color: var(--deep-navy);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* 11.2.4 – Trip type tabs */
+.flights-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+
+.flight-tab {
+    cursor: pointer;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    background-color: var(--gray-light);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.flight-tab input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.flight-tab svg {
+    width: 18px;
+    height: 18px;
+}
+
+.flight-tab.active,
+.flight-tab:hover {
+    background-color: var(--deep-navy);
+    color: var(--white);
+}
+
+.flight-tab.active {
+    border-color: var(--gold);
+}
+
+/* 11.2.5 – Flight fields grid */
+.flights-fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.flight-field .form-label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 0.35rem;
+}
+
+/* 11.2.6 – Flight input wrapper with icon */
+.flight-input-wrapper {
+    position: relative;
+}
+
+.flight-input-wrapper svg {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+.flight-input-wrapper .form-input,
+.flight-input-wrapper .form-select {
+    padding-left: 2.5rem;
+}
+
+/* 11.2.7 – Advanced filters */
+.flights-advanced {
+    margin-bottom: 1.5rem;
+    border-top: 1px solid var(--gray-medium);
+    padding-top: 1.5rem;
+}
+
+.flights-advanced-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    color: var(--deep-navy);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.flights-advanced-toggle:hover {
+    color: var(--gold);
+}
+
+.flights-advanced-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.flights-advanced-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+.flights-advanced-content.active {
+    max-height: 500px;
+    padding-top: 1.5rem;
+}
+
+.flights-advanced-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* Checkbox group */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+/* Price range */
+.price-range-display {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.price-range {
+    width: 100%;
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+/* 11.2.8 – Search button */
+.flights-search-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.flights-search-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* =============================================================================
+   11.3 – Flight Results Styles
+   ============================================================================= */
+
+/* 11.3.1 – Results section header */
+.flights-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.flights-results-header h2 {
+    margin-bottom: 0;
+}
+
+.flights-sort .form-select {
+    padding: 0.6rem 2rem 0.6rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* 11.3.2 – Flight results list */
+.flights-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* 11.3.3 – Flight result card */
+.flight-result-card {
+    display: grid;
+    grid-template-columns: 120px 1fr auto 180px;
+    gap: 1.5rem;
+    align-items: center;
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 15px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.flight-result-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* 11.3.4 – Airline info */
+.flight-airline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.flight-airline-logo {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(11, 31, 58, 0.05);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flight-airline-logo svg {
+    width: 28px;
+    height: 28px;
+}
+
+.flight-airline-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--deep-navy);
+}
+
+/* 11.3.5 – Flight route */
+.flight-route {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.flight-departure,
+.flight-arrival {
+    text-align: center;
+    min-width: 80px;
+}
+
+.flight-time {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--deep-navy);
+    line-height: 1;
+}
+
+.flight-airport {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 0.25rem;
+}
+
+.flight-city {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 0.15rem;
+}
+
+/* 11.3.6 – Flight duration visual */
+.flight-duration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 120px;
+}
+
+.flight-duration-time {
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.flight-line {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 0;
+}
+
+.flight-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--deep-navy);
+    flex-shrink: 0;
+}
+
+.flight-dot-stop {
+    width: 6px;
+    height: 6px;
+    background-color: var(--gold);
+}
+
+.flight-line-bar {
+    flex: 1;
+    height: 2px;
+    background-color: var(--gray-medium);
+    margin: 0 0.25rem;
+}
+
+.flight-stops {
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+/* 11.3.7 – Flight class badge */
+.flight-class {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    background-color: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* 11.3.8 – Flight price */
+.flight-price-wrapper {
+    text-align: center;
+}
+
+.flight-price {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--deep-navy);
+    line-height: 1;
+}
+
+.flight-price-note {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+/* =============================================================================
+   11.4 – Airline Partners Styles
+   ============================================================================= */
+
+/* 11.4.1 – Partners grid */
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* 11.4.2 – Partner card */
+.partner-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.partner-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.partner-icon {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.partner-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.partner-card h4 {
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.partner-card p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* =============================================================================
+   11.5 – Responsive Styles
+   ============================================================================= */
+
+@media (max-width: 992px) {
+    .flights-fields {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .flights-advanced-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .flight-result-card {
+        grid-template-columns: 100px 1fr;
+        grid-template-rows: auto auto;
+        gap: 1rem;
+    }
+
+    .flight-class {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: start;
+    }
+
+    .flight-price-wrapper {
+        grid-column: 2;
+        grid-row: 2;
+        text-align: right;
+    }
+
+    .partners-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .flights-search-section {
+        margin-top: -40px;
+    }
+
+    .flights-search-card {
+        padding: 1.5rem;
+    }
+
+    .flights-tabs {
+        flex-wrap: wrap;
+    }
+
+    .flight-tab {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .flights-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .flights-advanced-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flight-result-card {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        text-align: center;
+    }
+
+    .flight-airline {
+        flex-direction: row;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .flight-route {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .flight-duration {
+        order: -1;
+    }
+
+    .flight-class {
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: center;
+    }
+
+    .flight-price-wrapper {
+        grid-column: 1;
+        grid-row: 4;
+        text-align: center;
+    }
+
+    .flights-results-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .partners-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .flights-search-card {
+        padding: 1.25rem;
+    }
+
+    .flight-tab span {
+        display: none;
+    }
+
+    .flight-tab svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .flight-tab {
+        padding: 0.75rem;
+    }
+}
+
+/* =============================================================================
+   PRESKY TRAVEL AGENCY - CONTACT PAGE STYLESHEET
+   =============================================================================
+   Dewey Decimal Classification Documentation System
+
+   8.1  – Page Banner Styles
+   8.2  – Contact Grid Layout
+   8.3  – Contact Information Styles
+   8.4  – Contact Form Styles
+   8.5  – Map Section Styles
+   ============================================================================= */
+
+/* =============================================================================
+   8.1 – Page Banner Styles
+   ============================================================================= */
+.contact-banner {
+    background-image: url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&h=600&fit=crop');
+}
+
+/* =============================================================================
+   8.2 – Contact Grid Layout
+   ============================================================================= */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+/* =============================================================================
+   8.3 – Contact Information Styles
+   ============================================================================= */
+
+/* 8.3.1 – Contact info list */
+.contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* 8.3.2 – Individual info item */
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background-color: var(--gray-light);
+    border-radius: 8px;
+    border-left: 3px solid var(--gold);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-info-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+/* 8.3.3 – Info icon */
+.contact-info-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--deep-navy);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-info-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* 8.3.4 – Info text */
+.contact-info-text h4 {
+    font-size: 1.1rem;
+    color: var(--deep-navy);
+    margin-bottom: 0.35rem;
+}
+
+.contact-info-text p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* =============================================================================
+   8.4 – Contact Form Styles
+   ============================================================================= */
+
+/* 8.4.1 – Form wrapper */
+.contact-form-wrapper {
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 25px var(--shadow);
+    padding: 2.5rem;
+}
+
+/* 8.4.2 – Form title */
+.contact-form h3 {
+    font-size: 1.5rem;
+    color: var(--deep-navy);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* 8.4.3 – Form row for side-by-side fields */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* 8.4.4 – Form group spacing */
+.contact-form .form-group {
+    margin-bottom: 1.25rem;
+}
+
+.contact-form .form-label {
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
+
+.contact-form .form-input,
+.contact-form .form-select,
+.contact-form .form-textarea {
+    padding: 0.875rem 1rem;
+    font-size: 0.95rem;
+}
+
+/* =============================================================================
+   8.5 – Map Section Styles
+   ============================================================================= */
+
+/* 8.5.1 – Map section container */
+.map-section {
+    width: 100%;
+    height: 400px;
+    background-color: var(--deep-navy);
+}
+
+/* 8.5.2 – Map placeholder (until Google Maps API is integrated) */
+.map-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--deep-navy) 0%, var(--navy-light) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative grid pattern */
+.map-placeholder::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* 8.5.3 – Map placeholder content */
+.map-placeholder-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+}
+
+.map-placeholder-content svg {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+}
+
+.map-placeholder-content h3 {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.map-placeholder-content p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1rem;
+}
+
+.map-note {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 4px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+/* =============================================================================
+   8.6 – Responsive Styles
+   ============================================================================= */
+
+@media (max-width: 992px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .contact-info-wrapper .section-header {
+        text-align: center !important;
+    }
+
+    .contact-info-wrapper .gold-line {
+        margin: 1rem auto !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-wrapper {
+        padding: 1.75rem;
+    }
+
+    .map-section {
+        height: 300px;
+    }
+
+    .contact-info-item {
+        padding: 1rem;
+    }
+}
+
+/* =============================================================================
+   PRESKY TRAVEL AGENCY - FAQ PAGE STYLESHEET
+   =============================================================================
+   Dewey Decimal Classification Documentation System
+
+   9.1  – Page Banner Styles
+   9.2  – FAQ Categories Styles
+   9.3  – FAQ Accordion Styles
+   9.4  – FAQ CTA Styles
+   ============================================================================= */
+
+/* =============================================================================
+   9.1 – Page Banner Styles
+   ============================================================================= */
+.faq-banner {
+    background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&h=600&fit=crop');
+}
+
+/* =============================================================================
+   9.2 – FAQ Categories Styles
+   ============================================================================= */
+
+/* 9.2.1 – Categories container */
+.faq-categories {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+/* 9.2.2 – Category button */
+.faq-category-btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid var(--deep-navy);
+    background-color: transparent;
+    color: var(--deep-navy);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.faq-category-btn:hover,
+.faq-category-btn.active {
+    background-color: var(--deep-navy);
+    color: var(--white);
+}
+
+.faq-category-btn.active {
+    border-color: var(--gold);
+}
+
+/* =============================================================================
+   9.3 – FAQ Accordion Styles
+   ============================================================================= */
+
+/* 9.3.1 – Accordion container */
+.faq-accordion {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* 9.3.2 – Individual FAQ item */
+.faq-item {
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px var(--shadow);
+    background-color: var(--white);
+    transition: box-shadow 0.3s ease;
+}
+
+.faq-item:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* 9.3.3 – FAQ question button */
+.faq-question {
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--white);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--deep-navy);
+    text-align: left;
+    transition: background-color 0.3s ease;
+}
+
+.faq-question:hover {
+    background-color: var(--gray-light);
+}
+
+.faq-question span {
+    padding-right: 1rem;
+}
+
+/* 9.3.4 – FAQ icon */
+.faq-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: var(--gold);
+    transition: transform 0.3s ease;
+}
+
+/* 9.3.5 – FAQ answer */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    background-color: var(--gray-light);
+}
+
+.faq-answer p {
+    padding: 0 1.5rem;
+    color: var(--text-dark);
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+/* 9.3.6 – Active state */
+.faq-item.active .faq-question {
+    background-color: var(--deep-navy);
+    color: var(--white);
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+    color: var(--gold);
+}
+
+.faq-item.active .faq-answer {
+    max-height: 300px;
+    padding: 1.25rem 0;
+}
+
+/* =============================================================================
+   9.4 – FAQ CTA Styles
+   ============================================================================= */
+
+/* 9.4.1 – CTA container */
+.faq-cta {
+    text-align: center;
+    margin-top: 4rem;
+    padding: 3rem;
+    background-color: var(--deep-navy);
+    border-radius: 12px;
+}
+
+.faq-cta h3 {
+    color: var(--white);
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.faq-cta p {
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+}
+
+/* =============================================================================
+   9.5 – Responsive Styles
+   ============================================================================= */
+
+@media (max-width: 768px) {
+    .faq-categories {
+        gap: 0.5rem;
+    }
+
+    .faq-category-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .faq-question {
+        padding: 1rem 1.25rem;
+        font-size: 0.95rem;
+    }
+
+    .faq-answer p {
+        padding: 0 1.25rem;
+        font-size: 0.9rem;
+    }
+
+    .faq-cta {
+        padding: 2rem 1.5rem;
+    }
+
+    .faq-cta h3 {
+        font-size: 1.4rem;
+    }
+}
+
+/* =============================================================================
+   PRESKY TRAVEL AGENCY - BLOG PAGE STYLESHEET
+   =============================================================================
+   Dewey Decimal Classification Documentation System
+
+   10.1  – Page Banner Styles
+   10.2  – Blog Layout (Main + Sidebar)
+   10.3  – Featured Post Styles
+   10.4  – Blog Cards Grid Styles
+   10.5  – Sidebar Widget Styles
+   10.6  – Pagination Styles
+   ============================================================================= */
+
+/* =============================================================================
+   10.1 – Page Banner Styles
+   ============================================================================= */
+.blog-banner {
+    background-image: url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1920&h=600&fit=crop');
+}
+
+/* =============================================================================
+   10.2 – Blog Layout (Main + Sidebar)
+   ============================================================================= */
+
+/* 10.2.1 – Blog layout container */
+.blog-layout {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 3rem;
+    align-items: start;
+}
+
+/* 10.2.2 – Main content area */
+.blog-main {
+    min-width: 0;
+}
+
+/* =============================================================================
+   10.3 – Featured Post Styles
+   ============================================================================= */
+
+/* 10.3.1 – Featured post container */
+.blog-featured {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    margin-bottom: 2.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-featured:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* 10.3.2 – Featured image wrapper */
+.blog-featured-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 350px;
+}
+
+.blog-featured-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.blog-featured:hover .blog-featured-image {
+    transform: scale(1.05);
+}
+
+/* 10.3.3 – Featured badge */
+.blog-featured-badge {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    background-color: var(--gold);
+    color: var(--deep-navy);
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 2;
+}
+
+/* 10.3.4 – Featured content */
+.blog-featured-content {
+    padding: 2rem;
+}
+
+.blog-featured-title {
+    font-size: 1.75rem;
+    color: var(--deep-navy);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+}
+
+.blog-featured-excerpt {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+/* =============================================================================
+   10.4 – Blog Cards Grid Styles
+   ============================================================================= */
+
+/* 10.4.1 – Blog posts grid */
+.blog-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+/* 10.4.2 – Individual blog card */
+.blog-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* 10.4.3 – Blog card image */
+.blog-card-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+}
+
+.blog-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.blog-card:hover .blog-card-image {
+    transform: scale(1.1);
+}
+
+/* 10.4.4 – Blog card content */
+.blog-card-content {
+    padding: 1.5rem;
+}
+
+.blog-card-title {
+    font-size: 1.15rem;
+    color: var(--deep-navy);
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+}
+
+.blog-card-excerpt {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+}
+
+/* =============================================================================
+   10.5 – Blog Meta & Read More Styles (Shared)
+   ============================================================================= */
+
+/* 10.5.1 – Blog meta information */
+.blog-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.blog-category {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+}
+
+.blog-date,
+.blog-author {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.blog-date svg,
+.blog-author svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* 10.5.2 – Read more link */
+.blog-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: gap 0.3s ease;
+}
+
+.blog-read-more:hover {
+    gap: 0.75rem;
+}
+
+.blog-read-more svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =============================================================================
+   10.6 – Sidebar Widget Styles
+   ============================================================================= */
+
+/* 10.6.1 – Sidebar container */
+.blog-sidebar {
+    position: sticky;
+    top: 100px;
+}
+
+/* 10.6.2 – Sidebar widget */
+.sidebar-widget {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.sidebar-title {
+    font-size: 1.1rem;
+    color: var(--deep-navy);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--gold);
+}
+
+/* 10.6.3 – Sidebar search */
+.sidebar-search-form {
+    position: relative;
+}
+
+.sidebar-search-input {
+    width: 100%;
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    font-size: 0.95rem;
+    border: 1px solid var(--gray-medium);
+    border-radius: 4px;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+.sidebar-search-input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.sidebar-search-btn {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-light);
+    padding: 0.25rem;
+}
+
+.sidebar-search-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* 10.6.4 – Sidebar categories */
+.sidebar-categories {
+    list-style: none;
+}
+
+.sidebar-categories li {
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-categories a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--gray-light);
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.sidebar-categories a:hover {
+    color: var(--gold);
+    padding-left: 0.5rem;
+}
+
+.cat-count {
+    background-color: var(--gray-light);
+    color: var(--text-light);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* 10.6.5 – Recent posts */
+.sidebar-recent-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.recent-post {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.recent-post:hover {
+    transform: translateX(5px);
+}
+
+.recent-post-image {
+    width: 70px;
+    height: 70px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.recent-post-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.recent-post-title {
+    font-weight: 600;
+    color: var(--deep-navy);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.recent-post-date {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+/* 10.6.6 – Sidebar tags */
+.sidebar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.sidebar-tag {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    background-color: var(--gray-light);
+    color: var(--text-dark);
+    font-size: 0.85rem;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-tag:hover {
+    background-color: var(--deep-navy);
+    color: var(--white);
+}
+
+/* 10.6.7 – Sidebar newsletter */
+.sidebar-newsletter {
+    background-color: var(--deep-navy);
+}
+
+.sidebar-newsletter .sidebar-title {
+    color: var(--white);
+    border-bottom-color: var(--gold);
+}
+
+.sidebar-newsletter p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.sidebar-newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.sidebar-newsletter-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    font-family: inherit;
+}
+
+.sidebar-newsletter-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.sidebar-newsletter-input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.sidebar-newsletter-btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 0.9rem;
+}
+
+/* =============================================================================
+   10.7 – Pagination Styles
+   ============================================================================= */
+
+/* 10.7.1 – Pagination container */
+.blog-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gray-medium);
+}
+
+/* 10.7.2 – Pagination buttons */
+.pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--white);
+    border: 1px solid var(--gray-medium);
+    border-radius: 4px;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.pagination-btn:hover {
+    background-color: var(--deep-navy);
+    color: var(--white);
+    border-color: var(--deep-navy);
+}
+
+.pagination-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* 10.7.3 – Pagination numbers */
+.pagination-numbers {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.pagination-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-medium);
+    border-radius: 4px;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.pagination-number:hover,
+.pagination-number.active {
+    background-color: var(--deep-navy);
+    color: var(--white);
+    border-color: var(--deep-navy);
+}
+
+.pagination-number.active {
+    border-color: var(--gold);
+}
+
+.pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: var(--text-light);
+}
+
+/* =============================================================================
+   10.8 – Responsive Styles
+   ============================================================================= */
+
+@media (max-width: 992px) {
+    .blog-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .sidebar-newsletter {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .blog-posts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-featured-image-wrapper {
+        height: 250px;
+    }
+
+    .blog-featured-content {
+        padding: 1.5rem;
+    }
+
+    .blog-featured-title {
+        font-size: 1.4rem;
+    }
+
+    .blog-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-pagination {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .pagination-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* =============================================================================
+   PRESKY TRAVEL AGENCY - SERVICES PAGE STYLESHEET
+   =============================================================================
+   Dewey Decimal Classification Documentation System
+
+   7.1  – Page Banner Styles
+   7.2  – Services Grid Styles
+   7.3  – Service Card Styles
+   7.4  – Why Choose Us Section Styles
+   ============================================================================= */
+
+/* =============================================================================
+   7.1 – Page Banner Styles
+   ============================================================================= */
+.services-banner {
+    background-image: url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1920&h=600&fit=crop');
+}
+
+/* =============================================================================
+   7.2 – Services Grid Styles
+   ============================================================================= */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+/* =============================================================================
+   7.3 – Service Card Styles
+   ============================================================================= */
+
+/* 7.3.1 – Service card container */
+.service-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid var(--gold);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* 7.3.2 – Service icon wrapper */
+.service-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background-color: rgba(11, 31, 58, 0.05);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.service-icon-wrapper svg {
+    width: 36px;
+    height: 36px;
+}
+
+/* 7.3.3 – Service card title */
+.service-card h3 {
+    font-size: 1.4rem;
+    color: var(--deep-navy);
+    margin-bottom: 1rem;
+}
+
+/* 7.3.4 – Service card description */
+.service-card > p {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* 7.3.5 – Service features list */
+.service-features {
+    list-style: none;
+    padding: 0;
+}
+
+.service-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.service-features li svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* =============================================================================
+   7.4 – Why Choose Us Section Styles
+   ============================================================================= */
+
+/* 7.4.1 – Why choose grid */
+.why-choose-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+/* 7.4.2 – Why choose item */
+.why-choose-item {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* 7.4.3 – Number styling */
+.why-choose-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: rgba(212, 175, 55, 0.3);
+    font-family: 'Georgia', serif;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.why-choose-item h3 {
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.why-choose-item p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* =============================================================================
+   7.5 – Responsive Styles
+   ============================================================================= */
+
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-choose-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .service-card {
+        padding: 1.75rem;
+    }
+
+    .why-choose-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .why-choose-item {
+        padding: 1rem;
+    }
+}

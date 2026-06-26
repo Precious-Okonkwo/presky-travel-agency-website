@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about Presky Travel Agency - our story, mission, vision, and the passionate team behind our luxury travel experiences.">
+    <title>About Us | Presky Travel Agency</title>
+
+    <link rel="stylesheet" href="./kimi.css">
+    <link rel="stylesheet" href="./home.html">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%230B1F3A'/><path d='M50 20 L50 80 M20 50 L80 50' stroke='%23D4AF37' stroke-width='6'/><circle cx='50' cy='50' r='15' fill='%23D4AF37'/></svg>">
+<base target="_blank">
+</head>
+<body>
+    <!-- Skip to main content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- =============================================================================
+         3.0.1 – Navigation Section (Reused from index.html)
+         ============================================================================= -->
+    <header class="navigation scrolled" role="banner">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo" aria-label="Presky Home">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#D4AF37" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+                    <polygon points="50,15 55,50 50,85 45,50" fill="#D4AF37"/>
+                    <polygon points="50,15 55,50 50,50 45,50" fill="#FFFFFF"/>
+                    <circle cx="50" cy="50" r="6" fill="#0B1F3A" stroke="#D4AF37" stroke-width="2"/>
+                    <text x="50" y="12" text-anchor="middle" fill="#D4AF37" font-size="8" font-weight="bold" font-family="Georgia,serif">N</text>
+                    <text x="50" y="95" text-anchor="middle" fill="#D4AF37" font-size="8" font-weight="bold" font-family="Georgia,serif">S</text>
+                    <text x="8" y="53" text-anchor="middle" fill="#D4AF37" font-size="8" font-weight="bold" font-family="Georgia,serif">W</text>
+                    <text x="92" y="53" text-anchor="middle" fill="#D4AF37" font-size="8" font-weight="bold" font-family="Georgia,serif">E</text>
+                </svg>
+                <span class="nav-logo-text">Pres<span>ky</span></span>
+            </a>
+            <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
+                <a href="./home.html">Home</a>
+                <a href="./flight.html">Flight</a>
+                <a href="./destination.html">Destinations</a>
+                <a href="services.html">Tour</a>
+                <a href="./about.html" class="active" aria-current="../about us">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="blog.html">Blogs</a>
+                <a href="faq.html">FAQs</a>
+            </nav>
+            <div class="nav-search">
+                <button class="nav-search-btn" aria-label="Open search" onclick="toggleSearch()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </button>
+            </div>
+            <button class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search" aria-hidden="true">
+        <form class="search-overlay-form" role="search">
+            <input type="search" class="search-overlay-input" placeholder="Search destinations, flights, tours..." aria-label="Search">
+            <button type="button" class="search-overlay-close" aria-label="Close search" onclick="toggleSearch()">&times;</button>
+        </form>
+    </div>
+
+    <main id="about us">
+        <!-- =============================================================================
+             3.1 – Page Header / Banner
+             =============================================================================
+             3.1.1 – About page banner with background
+             3.1.2 – Page title and breadcrumb
+             ============================================================================= -->
+        <section class="page-banner" aria-label="Page Banner" id="about us">
+            <div class="page-banner-overlay"></div>
+            <div class="page-banner-content">
+                <h1>About <span class="text-gold">Us</span></h1>
+                <nav aria-label="Breadcrumb">
+                    <ol class="breadcrumb">
+                        <li><a href="../index.html">Home</a></li>
+                        <li aria-current="page">About Us</li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <!-- =============================================================================
+             3.2 – Company Story Section
+             =============================================================================
+             3.2.1 – Story content with image
+             3.2.2 – Timeline of company milestones
+             ============================================================================= -->
+        <section class="story-section section-padding" aria-label="Our Story">
+            <div class="container">
+                <div class="story-grid">
+                    <!-- 3.2.1 – Story image -->
+                    <div class="story-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&h=700&fit=crop" alt="Travel planning session with world map and documents" class="story-image" loading="lazy">
+                        <div class="story-image-accent" aria-hidden="true"></div>
+                    </div>
+
+                    <!-- 3.2.1 – Story content -->
+                    <div class="story-content">
+                        <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+                            <h2>Our <span class="text-gold">Story</span></h2>
+                            <div class="gold-line" style="margin: 1rem 0;" aria-hidden="true"></div>
+                        </div>
+                        <p>Founded in 2011, Presky Travel Agency began with a simple yet ambitious vision: to transform the way people experience travel. What started as a small boutique agency in New York City has grown into a globally recognized luxury travel brand, serving discerning clients across six continents.</p>
+                        <p>Our founder, Alexandra Prescott, believed that travel should be more than just reaching a destination—it should be an immersive journey that enriches the soul. With this philosophy at our core, we have spent over a decade curating extraordinary experiences that combine opulence with authenticity.</p>
+                        <p>Today, Presky stands as a testament to the power of passion and precision. Our team of 200+ travel experts works tirelessly to ensure every journey we craft exceeds expectations, from the moment you book until you return home with memories to last a lifetime.</p>
+
+                        <!-- 3.2.2 – Company milestones -->
+                        <div class="milestones">
+                            <div class="milestone">
+                                <span class="milestone-year">2011</span>
+                                <span class="milestone-text">Founded in NYC</span>
+                            </div>
+                            <div class="milestone">
+                                <span class="milestone-year">2015</span>
+                                <span class="milestone-text">Expanded to Europe</span>
+                            </div>
+                            <div class="milestone">
+                                <span class="milestone-year">2019</span>
+                                <span class="milestone-text">50K+ Happy Travelers</span>
+                            </div>
+                            <div class="milestone">
+                                <span class="milestone-year">2026</span>
+                                <span class="milestone-text">Global Luxury Leader</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================================
+             3.3 – Mission and Vision Section
+             =============================================================================
+             3.3.1 – Mission card
+             3.3.2 – Vision card
+             3.3.3 – Core values grid
+             ============================================================================= -->
+        <section class="mission-section section-padding bg-navy" aria-label="Mission and Vision">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="text-white">Mission & <span class="text-gold">Vision</span></h2>
+                    <div class="gold-line" aria-hidden="true"></div>
+                </div>
+
+                <div class="mission-grid">
+                    <!-- 3.3.1 – Mission card -->
+                    <article class="mission-card">
+                        <div class="mission-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>To craft extraordinary travel experiences that inspire wonder, foster cultural connection, and create lasting memories for discerning travelers worldwide. We are committed to delivering unparalleled service, sustainable practices, and journeys that exceed every expectation.</p>
+                    </article>
+
+                    <!-- 3.3.2 – Vision card -->
+                    <article class="mission-card">
+                        <div class="mission-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>To be the world's most trusted luxury travel partner, recognized for innovation, excellence, and our unwavering commitment to transforming the way people explore our planet. We envision a world where every journey is as unique as the traveler undertaking it.</p>
+                    </article>
+                </div>
+
+                <!-- 3.3.3 – Core values -->
+                <div class="values-grid">
+                    <div class="value-item">
+                        <div class="value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <h4>Passion</h4>
+                        <p>We love what we do and it shows in every journey we craft.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                        <h4>Excellence</h4>
+                        <p>We settle for nothing less than perfection in every detail.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h4>Integrity</h4>
+                        <p>Honest, transparent relationships with clients and partners.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h4>Trust</h4>
+                        <p>Your confidence in us is our most valued asset.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================================
+             3.4 – Team Section
+             =============================================================================
+             3.4.1 – Section header
+             3.4.2 – Team members grid
+             3.4.3 – Individual team member cards
+             ============================================================================= -->
+        <section class="team-section section-padding" aria-label="Our Team">
+            <div class="container">
+                <!-- 3.4.1 – Section header -->
+                <div class="section-header">
+                    <h2>Meet Our <span class="text-gold">Team</span></h2>
+                    <div class="gold-line" aria-hidden="true"></div>
+                    <p>The passionate experts behind every unforgettable Presky journey.</p>
+                </div>
+
+                <!-- 3.4.2 – Team members grid -->
+                <div class="team-grid">
+                    <!-- 3.4.3 – Team Member: CEO -->
+                    <article class="team-card">
+                        <div class="team-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&crop=face" alt="Alexandra Prescott, CEO and Founder" class="team-image" loading="lazy">
+                            <div class="team-social">
+                                <a href="#" aria-label="Alexandra's LinkedIn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                                </a>
+                                <a href="#" aria-label="Alexandra's Twitter">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h3>Alexandra Prescott</h3>
+                            <span class="team-role">CEO & Founder</span>
+                            <p>With 20+ years in luxury hospitality, Alexandra founded Presky to redefine premium travel.</p>
+                        </div>
+                    </article>
+
+                    <!-- 3.4.3 – Team Member: COO -->
+                    <article class="team-card">
+                        <div class="team-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&crop=face" alt="Marcus Wellington, Chief Operating Officer" class="team-image" loading="lazy">
+                            <div class="team-social">
+                                <a href="#" aria-label="Marcus's LinkedIn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                                </a>
+                                <a href="#" aria-label="Marcus's Twitter">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h3>Marcus Wellington</h3>
+                            <span class="team-role">Chief Operating Officer</span>
+                            <p>Marcus ensures seamless operations across all Presky destinations worldwide.</p>
+                        </div>
+                    </article>
+
+                    <!-- 3.4.3 – Team Member: Head of Design -->
+                    <article class="team-card">
+                        <div class="team-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&crop=face" alt="Sofia Laurent, Head of Experience Design" class="team-image" loading="lazy">
+                            <div class="team-social">
+                                <a href="#" aria-label="Sofia's LinkedIn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                                </a>
+                                <a href="#" aria-label="Sofia's Twitter">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h3>Sofia Laurent</h3>
+                            <span class="team-role">Head of Experience Design</span>
+                            <p>Sofia curates bespoke itineraries that blend luxury with authentic local culture.</p>
+                        </div>
+                    </article>
+
+                    <!-- 3.4.3 – Team Member: Head of Concierge -->
+                    <article class="team-card">
+                        <div class="team-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face" alt="David Nakamura, Head of Concierge Services" class="team-image" loading="lazy">
+                            <div class="team-social">
+                                <a href="#" aria-label="David's LinkedIn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                                </a>
+                                <a href="#" aria-label="David's Twitter">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h3>David Nakamura</h3>
+                            <span class="team-role">Head of Concierge</span>
+                            <p>David leads our 24/7 concierge team, ensuring every request is met with excellence.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =============================================================================
+         3.5 – Footer Section (Reused from index.html)
+         ============================================================================= -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#D4AF37" stroke-width="2"/>
+                            <circle cx="50" cy="50" r="38" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+                            <polygon points="50,15 55,50 50,85 45,50" fill="#D4AF37"/>
+                            <polygon points="50,15 55,50 50,50 45,50" fill="#FFFFFF"/>
+                            <circle cx="50" cy="50" r="6" fill="#0B1F3A" stroke="#D4AF37" stroke-width="2"/>
+                        </svg>
+                        <span class="footer-logo-text">Pres<span>ky</span></span>
+                    </div>
+                    <div class="footer-about">
+                        <p>Presky is a premier luxury travel agency dedicated to crafting unforgettable journeys for discerning travelers worldwide. Experience the world in unparalleled style and comfort.</p>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Flight Booking</a></li>
+                        <li><a href="services.html">Hotel Reservations</a></li>
+                        <li><a href="services.html">Tour Packages</a></li>
+                        <li><a href="services.html">Visa Assistance</a></li>
+                        <li><a href="services.html">Travel Insurance</a></li>
+                        <li><a href="services.html">Concierge Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>123 Luxury Avenue, Suite 500<br>New York, NY 10001</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+1 (800) 555-PRESKY</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>hello@presky.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 Presky Travel Agency. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.querySelector('.nav-menu');
+            const toggle = document.querySelector('.mobile-toggle');
+            const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+            menu.classList.toggle('active');
+            toggle.setAttribute('aria-expanded', !isExpanded);
+        }
+        function toggleSearch() {
+            const overlay = document.getElementById('searchOverlay');
+            const isHidden = overlay.getAttribute('aria-hidden') === 'true';
+            overlay.classList.toggle('active');
+            overlay.setAttribute('aria-hidden', !isHidden);
+            if (isHidden) overlay.querySelector('input').focus();
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const overlay = document.getElementById('searchOverlay');
+                if (overlay.classList.contains('active')) toggleSearch();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find answers to frequently asked questions about Presky Travel Agency's luxury travel services, bookings, and policies.">
+    <title>FAQs | Presky Travel Agency</title>
+    <link rel="stylesheet" href="./kimi.css">
+    <link rel="stylesheet" href="./home.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%230B1F3A'/><path d='M50 20 L50 80 M20 50 L80 50' stroke='%23D4AF37' stroke-width='6'/><circle cx='50' cy='50' r='15' fill='%23D4AF37'/></svg>">
+<base target="_blank">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <header class="navigation scrolled" role="banner">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo" aria-label="Presky Home">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#D4AF37" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+                    <polygon points="50,15 55,50 50,85 45,50" fill="#D4AF37"/>
+                    <polygon points="50,15 55,50 50,50 45,50" fill="#FFFFFF"/>
+                    <circle cx="50" cy="50" r="6" fill="#0B1F3A" stroke="#D4AF37" stroke-width="2"/>
+                    <text x="50" y="12" text-anchor="middle" fill="#D4AF37" font-size="8" font-weight="bold" font-family="Georgia,serif">N</text>
+                    <text x="50" y="95" text-anchor="middle" fill="#D4AF37" font-size="8" font-weight="bold" font-family="Georgia,serif">S</text>
+                    <text x="8" y="53" text-anchor="middle" fill="#D4AF37" font-size="8" font-weight="bold" font-family="Georgia,serif">W</text>
+                    <text x="92" y="53" text-anchor="middle" fill="#D4AF37" font-size="8" font-weight="bold" font-family="Georgia,serif">E</text>
+                </svg>
+                <span class="nav-logo-text">Pres<span>ky</span></span>
+            </a>
+            <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
+                <a href="./home.html">Home</a>
+                <a href="flights.html">Flights</a>
+                <a href="destinations.html">Destinations</a>
+                <a href="services.html">Tour</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="blog.html">Blogs</a>
+                <a href="faq.html" class="active" aria-current="page">FAQs</a>
+            </nav>
+            <div class="nav-search">
+                <button class="nav-search-btn" aria-label="Open search" onclick="toggleSearch()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </button>
+            </div>
+            <button class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search" aria-hidden="true">
+        <form class="search-overlay-form" role="search">
+            <input type="search" class="search-overlay-input" placeholder="Search destinations, flights, tours..." aria-label="Search">
+            <button type="button" class="search-overlay-close" aria-label="Close search" onclick="toggleSearch()">&times;</button>
+        </form>
+    </div>
+
+    <main id="main-content">
+        <!-- 9.1 – Page Banner -->
+        <section class="page-banner faq-banner" aria-label="Page Banner">
+            <div class="page-banner-overlay"></div>
+            <div class="page-banner-content">
+                <h1>Frequently Asked <span class="text-gold">Questions</span></h1>
+                <nav aria-label="Breadcrumb">
+                    <ol class="breadcrumb">
+                        <li><a href="../index.html">Home</a></li>
+                        <li aria-current="page">FAQs</li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <!-- 9.2 – FAQ Section -->
+        <section class="faq-section section-padding" aria-label="Frequently Asked Questions">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Common <span class="text-gold">Questions</span></h2>
+                    <div class="gold-line" aria-hidden="true"></div>
+                    <p>Find answers to the most common questions about our luxury travel services.</p>
+                </div>
+
+                <!-- FAQ Categories -->
+                <div class="faq-categories">
+                    <button class="faq-category-btn active" data-category="all">All Questions</button>
+                    <button class="faq-category-btn" data-category="booking">Booking</button>
+                    <button class="faq-category-btn" data-category="payment">Payment</button>
+                    <button class="faq-category-btn" data-category="travel">Travel</button>
+                    <button class="faq-category-btn" data-category="support">Support</button>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="faq-accordion">
+                    <!-- Booking Questions -->
+                    <div class="faq-item" data-category="booking">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+                            <span>How do I book a trip with Presky?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-1" role="region">
+                            <p>Booking with Presky is simple. You can start by browsing our destinations and packages on our website, then fill out our inquiry form or call our dedicated travel consultants at +1 (800) 555-PRESKY. Our team will work with you to customize every aspect of your journey, from flights and accommodations to activities and dining reservations.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-category="booking">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+                            <span>Can I customize my travel package?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-2" role="region">
+                            <p>Absolutely! Every Presky journey is fully customizable. Our travel designers work closely with you to understand your preferences, interests, and travel style. Whether you want to adjust the duration, add special experiences, or change accommodations, we tailor every detail to create your perfect trip.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-category="booking">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+                            <span>How far in advance should I book?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-3" role="region">
+                            <p>We recommend booking at least 3-6 months in advance for international trips and 1-3 months for domestic travel. For peak seasons and exclusive experiences, booking 6-12 months ahead ensures the best availability and rates. However, we also specialize in last-minute luxury travel and can accommodate urgent requests.</p>
+                        </div>
+                    </div>
+
+                    <!-- Payment Questions -->
+                    <div class="faq-item" data-category="payment">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+                            <span>What payment methods do you accept?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-4" role="region">
+                            <p>We accept all major credit cards (Visa, MasterCard, American Express), bank transfers, and wire transfers. For high-value bookings, we also offer installment payment plans. All transactions are processed through secure, encrypted payment gateways to ensure your financial information remains protected.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-category="payment">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+                            <span>What is your cancellation policy?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-5" role="region">
+                            <p>Our cancellation policy varies depending on the type of booking and proximity to travel dates. Generally, cancellations made 60+ days before departure receive a full refund minus a processing fee. Cancellations 30-59 days before receive 50% refund, and cancellations within 30 days are non-refundable. We always recommend purchasing travel insurance for added protection.</p>
+                        </div>
+                    </div>
+
+                    <!-- Travel Questions -->
+                    <div class="faq-item" data-category="travel">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-6">
+                            <span>Do you offer travel insurance?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-6" role="region">
+                            <p>Yes, we partner with leading travel insurance providers to offer comprehensive coverage options. Our insurance packages include trip cancellation, medical coverage, baggage protection, and emergency evacuation. We strongly recommend insurance for all international travel and can help you select the right coverage for your specific journey.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-category="travel">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-7">
+                            <span>Can you assist with visa requirements?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-7" role="region">
+                            <p>Yes, our Visa Assistance service handles all aspects of travel documentation. We provide guidance on visa requirements for your destination, assist with application preparation, submit documents on your behalf, and offer express processing for urgent travel. We cover 150+ countries and ensure all paperwork is completed accurately and on time.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-category="travel">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-8">
+                            <span>What safety measures do you have in place?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-8" role="region">
+                            <p>Your safety is our top priority. We continuously monitor global travel advisories and maintain partnerships with local security experts in every destination. All our accommodations and transportation providers meet strict safety standards. Additionally, our 24/7 concierge team is always available to assist with any emergency situations during your travels.</p>
+                        </div>
+                    </div>
+
+                    <!-- Support Questions -->
+                    <div class="faq-item" data-category="support">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-9">
+                            <span>How can I contact my travel consultant during my trip?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-9" role="region">
+                            <p>Every Presky traveler receives a dedicated travel consultant and access to our 24/7 global concierge hotline. You'll have direct contact information for your consultant, and our emergency support line is available around the clock. We also provide a digital travel app with all your itinerary details and instant messaging with our support team.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-category="support">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-10">
+                            <span>What if I need to make changes to my booking?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-10" role="region">
+                            <p>We understand that plans can change. Our flexible booking policy allows for modifications to most aspects of your trip, including dates, destinations, accommodations, and activities. Simply contact your travel consultant or our support team, and we'll handle all the adjustments. Change fees may apply depending on the timing and nature of the modification.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Still Have Questions CTA -->
+                <div class="faq-cta">
+                    <h3>Still Have Questions?</h3>
+                    <p>Our travel experts are here to help. Reach out and we'll get back to you within 24 hours.</p>
+                    <a href="contact.html" class="btn btn-primary">Contact Us</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#D4AF37" stroke-width="2"/>
+                            <circle cx="50" cy="50" r="38" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+                            <polygon points="50,15 55,50 50,85 45,50" fill="#D4AF37"/>
+                            <polygon points="50,15 55,50 50,50 45,50" fill="#FFFFFF"/>
+                            <circle cx="50" cy="50" r="6" fill="#0B1F3A" stroke="#D4AF37" stroke-width="2"/>
+                        </svg>
+                        <span class="footer-logo-text">Pres<span>ky</span></span>
+                    </div>
+                    <div class="footer-about"><p>Presky is a premier luxury travel agency dedicated to crafting unforgettable journeys for discerning travelers worldwide.</p></div>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Flight Booking</a></li>
+                        <li><a href="services.html">Hotel Reservations</a></li>
+                        <li><a href="services.html">Tour Packages</a></li>
+                        <li><a href="services.html">Visa Assistance</a></li>
+                        <li><a href="services.html">Travel Insurance</a></li>
+                        <li><a href="services.html">Concierge Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>123 Luxury Avenue, Suite 500<br>New York, NY 10001</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+1 (800) 555-PRESKY</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>hello@presky.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 Presky Travel Agency. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile menu
+        function toggleMenu() {
+            const menu = document.querySelector('.nav-menu');
+            const toggle = document.querySelector('.mobile-toggle');
+            const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+            menu.classList.toggle('active');
+            toggle.setAttribute('aria-expanded', !isExpanded);
+        }
+
+        // Toggle search overlay
+        function toggleSearch() {
+            const overlay = document.getElementById('searchOverlay');
+            const isHidden = overlay.getAttribute('aria-hidden') === 'true';
+            overlay.classList.toggle('active');
+            overlay.setAttribute('aria-hidden', !isHidden);
+            if (isHidden) overlay.querySelector('input').focus();
+        }
+
+        // FAQ Accordion functionality
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', function() {
+                const item = this.parentElement;
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                // Toggle current item
+                item.classList.toggle('active');
+                this.setAttribute('aria-expanded', !isExpanded);
+            });
+        });
+
+        // Close search on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const overlay = document.getElementById('searchOverlay');
+                if (overlay.classList.contains('active')) toggleSearch();
+            }
+        });
+    </script>
+</body>
+</html>
