@@ -132,7 +132,7 @@ p {
 
 /* 0.5.1 – Navigation Container */
 .navigation {
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
     width: 100%;
@@ -1107,6 +1107,7 @@ p {
 
 /* 0.6.1 – Footer Container */
 .footer {
+    position: sticky;
     background-color: var(--deep-navy);
     color: var(--white);
     padding-top: 4rem;
